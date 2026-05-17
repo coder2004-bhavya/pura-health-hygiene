@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PURA — Health & Hygiene Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:    #faf7f2;
+    --cream-d:  #f2ede4;
+    --sage:     #7a9e7e;
+    --sage-l:   #a8c5ab;
+    --sage-xl:  #e8f0e9;
+    --teal:     #3d8b8b;
+    --teal-l:   #6fb3b3;
+    --teal-xl:  #e0f2f2;
+    --charcoal: #2c3a3a;
+    --dark:     #1a2424;
+    --muted:    #7a8c8c;
+    --warm:     #c4956a;
+    --warm-l:   #f5e6d3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: "Outfit", sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  /* ── NAV ─────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream-d);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--warm); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px clamp(1.5rem, 8vw, 8rem) 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative circles */
+  .hero::before {
+    content: "";
+    position: absolute; top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: var(--teal-xl);
+    z-index: 0;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; bottom: -80px; left: 40%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--sage-xl);
+    z-index: 0;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-xl);
+    color: var(--teal);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: "✦"; font-size: 0.6rem; }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.85;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--teal-l); transform: translateY(-1px); }
+
+  .btn-ghost {
+    border: 1.5px solid var(--sage-l);
+    color: var(--charcoal);
+    padding: 13px 30px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* Hero stats */
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--cream-d);
+  }
+  .hero-stat { }
+  .hero-stat strong {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--teal);
+    line-height: 1;
+  }
+  .hero-stat span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SECTION COMMON ──────────────────────────── */
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 6vw, 6rem); }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: "";
+    display: block; width: 24px; height: 1.5px;
+    background: var(--teal-l);
+  }
+
+  .section-heading {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    color: var(--dark);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 540px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  /* ── HABITS CHECKLIST ────────────────────────── */
+  #habits { background: var(--dark); position: relative; overflow: hidden; }
+  #habits::before {
+    content: "";
+    position: absolute; top: -200px; right: -200px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(61,139,139,0.08);
+  }
+
+  #habits .section-label { color: var(--teal-l); }
+  #habits .section-label::before { background: var(--teal-l); }
+  #habits .section-heading { color: var(--cream); }
+  #habits .section-sub { color: rgba(250,247,242,0.5); }
+
+  .habits-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) { .habits-inner { grid-template-columns: 1fr; } }
+
+  .habit-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+  .habit-item:hover { background: rgba(61,139,139,0.12); border-color: rgba(61,139,139,0.3); }
+  .habit-item.done { background: rgba(61,139,139,0.15); border-color: rgba(61,139,139,0.4); }
+
+  .habit-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.25);
+    flex-shrink: 0; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 12px;
+  }
+  .habit-item.done .habit-check {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  .habit-text { }
+  .habit-text strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 3px;
+  }
+  .habit-text span {
+    font-size: 0.78rem;
+    color: rgba(250,247,242,0.45);
+  }
+
+  .habit-emoji {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .habits-progress {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .habits-progress-text strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--teal-l);
+    line-height: 1;
+    display: block;
+  }
+  .habits-progress-text span {
+    font-size: 0.78rem;
+    color: rgba(250,247,242,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 100px;
+    overflow: hidden;
+    min-width: 160px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 100px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── HANDWASH ────────────────────────────────── */
+  #handwash { background: var(--cream); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .step-card {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid var(--cream-d);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .step-card:hover { transform: translateY(-4px); border-color: var(--sage-l); }
+  .step-card::before {
+    content: attr(data-step);
+    position: absolute; top: -10px; right: 16px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 5rem;
+    font-weight: 600;
+    color: var(--teal-xl);
+    line-height: 1;
+  }
+
+  .step-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--teal-xl);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .step-card h3 {
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .step-time {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    background: var(--teal-xl);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── CATEGORIES TABS ─────────────────────────── */
+  #care { background: var(--cream-d); }
+
+  .tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .tab-btn {
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: 1.5px solid var(--cream-d);
+    background: white;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .tab-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+  .tab-btn:not(.active):hover { border-color: var(--sage-l); color: var(--charcoal); }
+
+  .care-panel { display: none; }
+  .care-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+
+  .care-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.6rem;
+    border: 1px solid var(--cream-d);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .care-card:hover { border-color: var(--sage-l); transform: translateY(-2px); }
+
+  .care-card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .care-card h3 {
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 0.6rem;
+  }
+  .care-card p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .care-card ul {
+    list-style: none;
+    margin-top: 0.8rem;
+  }
+  .care-card ul li {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding: 5px 0;
+    padding-left: 1.2rem;
+    position: relative;
+    border-bottom: 1px solid var(--cream-d);
+  }
+  .care-card ul li:last-child { border-bottom: none; }
+  .care-card ul li::before {
+    content: "→";
+    position: absolute; left: 0;
+    color: var(--teal);
+    font-size: 0.75rem;
+  }
+
+  /* ── FACTS ───────────────────────────────────── */
+  #facts {
+    background: white;
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .facts-left { flex: 1; min-width: 280px; }
+  .facts-right {
+    flex: 1; min-width: 280px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .fact-card {
+    padding: 1.8rem 1.5rem;
+    border-radius: 16px;
+    background: var(--cream);
+    border: 1px solid var(--cream-d);
+  }
+  .fact-card strong {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .fact-card span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .fact-card.accent {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .fact-card.accent strong { color: white; }
+  .fact-card.accent span { color: rgba(255,255,255,0.7); }
+
+  /* ── DENTAL ──────────────────────────────────── */
+  #dental { background: var(--sage-xl); }
+
+  .dental-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (max-width: 768px) { .dental-grid { grid-template-columns: 1fr; } }
+
+  .dental-timeline { }
+  .dental-item {
+    display: flex; gap: 1.2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(122,158,126,0.2);
+    position: relative;
+  }
+  .dental-item:last-child { border-bottom: none; }
+
+  .dental-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--sage-l);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .dental-content h4 {
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .dental-content p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .dental-tip-box {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(122,158,126,0.2);
+  }
+
+  .dental-tip-box h3 {
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .tip-pill {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--cream-d);
+  }
+  .tip-pill:last-child { border-bottom: none; }
+  .tip-pill-icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--sage-xl);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .tip-pill-text strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .tip-pill-text span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ── TIMER ───────────────────────────────────── */
+  #timer { background: var(--charcoal); text-align: center; }
+  #timer .section-label { color: var(--teal-l); justify-content: center; }
+  #timer .section-label::before { background: var(--teal-l); }
+  #timer .section-heading { color: var(--cream); text-align: center; margin-left: auto; margin-right: auto; }
+  #timer .section-sub { color: rgba(250,247,242,0.5); margin: 0 auto 3rem; text-align: center; }
+
+  .timer-ring {
+    width: 200px; height: 200px;
+    margin: 0 auto 2rem;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .timer-ring svg {
+    position: absolute; top: 0; left: 0;
+    transform: rotate(-90deg);
+  }
+
+  .timer-ring circle {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .timer-bg { stroke: rgba(255,255,255,0.08); }
+  .timer-fg {
+    stroke: var(--teal);
+    stroke-dasharray: 565;
+    stroke-dashoffset: 565;
+    transition: stroke-dashoffset 1s linear;
+  }
+
+  .timer-display {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: white;
+    line-height: 1;
+    z-index: 1;
+  }
+
+  .timer-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+    display: block;
+    z-index: 1;
+  }
+
+  .timer-controls {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .timer-btn {
+    padding: 12px 28px;
+    border-radius: 100px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-family: "Outfit", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .timer-btn:hover { border-color: var(--teal); color: var(--teal-l); }
+  .timer-btn.primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+  .timer-btn.primary:hover { background: var(--teal-l); }
+  .timer-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .timer-presets {
+    display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap;
+  }
+  .preset-btn {
+    padding: 7px 18px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: rgba(255,255,255,0.4);
+    font-family: "Outfit", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .preset-btn:hover { border-color: var(--teal-l); color: var(--teal-l); }
+  .preset-btn.active { border-color: var(--teal); color: var(--teal-l); background: rgba(61,139,139,0.15); }
+
+  .timer-status {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    min-height: 1.5em;
+    font-style: italic;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.1rem;
+  }
+
+  /* ── SKIN CARE ───────────────────────────────── */
+  #skincare { background: var(--warm-l); }
+
+  .routine-steps {
+    display: flex;
+    gap: 0;
+    position: relative;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .routine-step {
+    flex: 1;
+    min-width: 160px;
+    padding: 2rem 1.5rem;
+    background: white;
+    border: 1px solid rgba(196,149,106,0.15);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .routine-step:first-child { border-radius: 20px 0 0 20px; }
+  .routine-step:last-child  { border-radius: 0 20px 20px 0; }
+  .routine-step:hover { background: rgba(196,149,106,0.05); }
+
+  .routine-step-num {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(196,149,106,0.25);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .routine-step h4 {
+    font-size: 0.95rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+  .routine-step p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .routine-step-time {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--warm);
+  }
+
+  /* ── FOOTER ──────────────────────────────────── */
+  footer {
+    background: var(--dark);
+    padding: 4rem clamp(1.5rem, 6vw, 6rem) 2.5rem;
+    color: rgba(250,247,242,0.4);
+  }
+  footer .logo { color: var(--teal-l); }
+  .footer-inner {
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .footer-brand { flex: 1; min-width: 240px; }
+  .footer-brand p {
+    font-size: 0.83rem;
+    margin-top: 1rem;
+    line-height: 1.8;
+    max-width: 280px;
+  }
+  .footer-col { flex: 1; min-width: 140px; }
+  .footer-col h5 {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(250,247,242,0.6);
+    margin-bottom: 1rem;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 0.83rem;
+    color: rgba(250,247,242,0.35);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--teal-l); }
+  .footer-bottom {
+    font-size: 0.78rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* ── ANIMATIONS ──────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+  .animate { opacity: 0; }
+  .animate.visible { animation: fadeUp 0.6s ease forwards; }
+
+  /* ── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .facts-right { grid-template-columns: 1fr; }
+    .routine-step:first-child, .routine-step:last-child { border-radius: 0; }
+    .routine-step:first-child { border-radius: 20px 20px 0 0; }
+    .routine-step:last-child  { border-radius: 0 0 20px 20px; }
+    .routine-steps { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">PUR<span>A</span></a>
+  <ul class="nav-links">
+    <li><a href="#habits">Habits</a></li>
+    <li><a href="#handwash">Handwashing</a></li>
+    <li><a href="#care">Personal Care</a></li>
+    <li><a href="#dental">Dental</a></li>
+    <li><a href="#timer">Timer</a></li>
+  </ul>
+  <a href="#habits" class="btn-primary" style="font-size:0.72rem; padding: 10px 22px;">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Your daily wellness companion</div>
+    <h1>Clean habits,<br /><em>cleaner life.</em></h1>
+    <p>Everything you need to know about personal health and hygiene — from daily routines to expert tips. Backed by science, made simple.</p>
+    <div class="hero-ctas">
+      <a href="#habits" class="btn-primary">Start Your Routine</a>
+      <a href="#care" class="btn-ghost">Explore Tips</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>80%</strong>
+        <span>of infections prevented<br />by handwashing</span>
+      </div>
+      <div class="hero-stat">
+        <strong>20s</strong>
+        <span>minimum handwash<br />time</span>
+      </div>
+      <div class="hero-stat">
+        <strong>2×</strong>
+        <span>daily brushing<br />recommended</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY HABITS CHECKLIST -->
+<section id="habits">
+  <div class="section-label">Daily Routine</div>
+  <h2 class="section-heading" style="color:var(--cream)">Today's Hygiene Checklist</h2>
+  <p class="section-sub">Check off each habit as you complete it. Small consistent actions build lifelong health.</p>
+
+  <div class="habits-inner" id="habitList"></div>
+
+  <div class="habits-progress">
+    <div class="habits-progress-text">
+      <strong id="doneCount">0</strong>
+      <span id="doneLabel">of 10 done today</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <button onclick="resetHabits()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:rgba(250,247,242,0.5);padding:8px 18px;border-radius:100px;cursor:pointer;font-size:0.75rem;font-family:Outfit,sans-serif;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.8)';this.style.borderColor='rgba(255,255,255,0.3)'" onmouseout="this.style.color='rgba(250,247,242,0.5)';this.style.borderColor='rgba(255,255,255,0.12)'">Reset</button>
+  </div>
+</section>
+
+<!-- HANDWASHING -->
+<section id="handwash">
+  <div class="section-label">Hand Hygiene</div>
+  <h2 class="section-heading">The Correct Way<br />to Wash Your Hands</h2>
+  <p class="section-sub">WHO-approved 6-step technique. Takes 20–40 seconds. Prevents up to 80% of common infections.</p>
+  <div class="steps-grid" id="stepsGrid"></div>
+</section>
+
+<!-- PERSONAL CARE TABS -->
+<section id="care">
+  <div class="section-label">Personal Care</div>
+  <h2 class="section-heading">Care by Category</h2>
+  <p class="section-sub">Select a category to explore targeted hygiene tips for every part of your body.</p>
+
+  <div class="tabs" id="careTabs"></div>
+  <div id="carePanels"></div>
+</section>
+
+<!-- FACTS -->
+<section id="facts">
+  <div class="facts-left">
+    <div class="section-label">Did You Know</div>
+    <h2 class="section-heading">Hygiene<br />by the Numbers</h2>
+    <p class="section-sub" style="margin-bottom:0">These facts may surprise you — and motivate you to build better habits today.</p>
+  </div>
+  <div class="facts-right" id="factsGrid"></div>
+</section>
+
+<!-- DENTAL -->
+<section id="dental">
+  <div class="section-label">Oral Health</div>
+  <h2 class="section-heading">Dental Care Guide</h2>
+  <p class="section-sub">Your mouth is the gateway to your body. Proper dental hygiene prevents far more than just cavities.</p>
+  <div class="dental-grid">
+    <div class="dental-timeline" id="dentalTimeline"></div>
+    <div class="dental-tip-box">
+      <h3>Brushing Technique</h3>
+      <div id="brushTips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKINCARE ROUTINE -->
+<section id="skincare">
+  <div class="section-label">Skin Hygiene</div>
+  <h2 class="section-heading" style="color:var(--dark)">Daily Skincare Routine</h2>
+  <p class="section-sub" style="margin-bottom:2.5rem">A simple AM/PM skincare routine keeps your skin clean, healthy, and protected from environmental damage.</p>
+
+  <p style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--warm);margin-bottom:1rem">☀️ Morning</p>
+  <div class="routine-steps" id="morningRoutine" style="margin-bottom:2rem"></div>
+
+  <p style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--teal);margin-bottom:1rem;margin-top:1.5rem">🌙 Evening</p>
+  <div class="routine-steps" id="eveningRoutine"></div>
+</section>
+
+<!-- HANDWASH TIMER -->
+<section id="timer">
+  <div class="section-label">Hygiene Timer</div>
+  <h2 class="section-heading">Wash for the Right Time</h2>
+  <p class="section-sub">Use this timer to ensure you're washing your hands (or brushing your teeth) for the recommended duration.</p>
+
+  <div class="timer-ring">
+    <svg width="200" height="200" viewBox="0 0 200 200">
+      <circle class="timer-bg" cx="100" cy="100" r="90"/>
+      <circle class="timer-fg" id="timerCircle" cx="100" cy="100" r="90"/>
+    </svg>
+    <div style="text-align:center; z-index:1;">
+      <div class="timer-display" id="timerDisplay">00:20</div>
+      <span class="timer-label" id="timerLabel">Ready</span>
+    </div>
+  </div>
+
+  <div class="timer-controls">
+    <button class="timer-btn primary" id="startBtn" onclick="startTimer()">Start</button>
+    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>Pause</button>
+    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">Reset</button>
+  </div>
+
+  <div class="timer-presets" id="timerPresets"></div>
+  <p class="timer-status" id="timerStatus">Select a timer and press Start</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="font-size:1.4rem">PUR<span style="color:var(--warm)">A</span></a>
+      <p>A comprehensive guide to personal health and hygiene. Small daily habits lead to lifelong wellness.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Sections</h5>
+      <a href="#habits">Daily Checklist</a>
+      <a href="#handwash">Handwashing</a>
+      <a href="#care">Personal Care</a>
+      <a href="#dental">Dental Health</a>
+      <a href="#timer">Hygiene Timer</a>
+    </div>
+    <div class="footer-col">
+      <h5>Resources</h5>
+      <a href="#">WHO Guidelines</a>
+      <a href="#">CDC Hygiene Tips</a>
+      <a href="#">Dental Association</a>
+      <a href="#">Skin Health Institute</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 PURA — Health & Hygiene Guide</span>
+    <span>Designed for better living</span>
+  </div>
+</footer>
+
+<script>
+/* ─── DATA ─────────────────────────────── */
+const habits = [
+  { emoji:"🚿", title:"Shower / Bathe",   desc:"Morning or evening, daily",             time:"Morning" },
+  { emoji:"🪥", title:"Brush Teeth",       desc:"After breakfast & before bed",          time:"2× Daily" },
+  { emoji:"🧵", title:"Floss",             desc:"Once daily, before brushing",           time:"Evening" },
+  { emoji:"🧴", title:"Wash Face",         desc:"Morning & evening with cleanser",       time:"2× Daily" },
+  { emoji:"🧼", title:"Wash Hands",        desc:"Before meals, after toilet",            time:"Multiple" },
+  { emoji:"💧", title:"Moisturise",        desc:"After washing skin & face",             time:"Daily" },
+  { emoji:"👃", title:"Nasal Hygiene",     desc:"Clean gently, blow softly if congested",time:"As needed" },
+  { emoji:"👂", title:"Ear Care",          desc:"Clean outer ear with cloth only",       time:"Weekly" },
+  { emoji:"💅", title:"Trim Nails",        desc:"Hands every 1 wk, feet every 2 wk",    time:"Weekly" },
+  { emoji:"🧺", title:"Change Clothes",    desc:"Fresh clothes daily, underwear always", time:"Daily" },
+];
+
+const steps = [
+  { icon:"🖐️", title:"Wet Hands",         desc:"Turn on tap, wet both hands thoroughly with clean running water.", time:"2 sec" },
+  { icon:"🧴", title:"Apply Soap",         desc:"Apply enough soap to cover all hand surfaces — lather up well.", time:"3 sec" },
+  { icon:"🤲", title:"Rub Palms",          desc:"Rub palms together vigorously in a circular motion.", time:"4 sec" },
+  { icon:"🫴", title:"Back of Hands",      desc:"Rub back of each hand with interlaced fingers of other hand.", time:"4 sec" },
+  { icon:"🤝", title:"Interlace Fingers",  desc:"Interlock fingers and scrub between them both ways.", time:"4 sec" },
+  { icon:"🔄", title:"Thumbs & Nails",     desc:"Grasp thumb of each hand and rotate. Scrape nails into palm.", time:"4 sec" },
+  { icon:"💦", title:"Rinse Thoroughly",   desc:"Rinse under clean running water until all soap is removed.", time:"5 sec" },
+  { icon:"🗒️", title:"Dry Properly",       desc:"Dry with a clean towel or air-dry. Use towel to close tap.", time:"10 sec" },
+];
+
+const careData = {
+  "Skin": [
+    { icon:"🧼", title:"Cleansing",          desc:"Use a gentle, pH-balanced cleanser. Avoid harsh soaps that strip natural oils.", tips:["Wash face twice daily","Warm water — never hot","Pat dry, never rub"] },
+    { icon:"☀️", title:"Sun Protection",      desc:"SPF 30+ is non-negotiable every single day, even indoors or on cloudy days.", tips:["Reapply every 2 hours outside","Use broad-spectrum SPF","Apply 15 min before going out"] },
+    { icon:"💧", title:"Hydration",           desc:"Moisturiser locks in water and protects the skin barrier. Apply while skin is slightly damp.", tips:["Apply within 3 min of washing","Use heavier cream at night","Don't forget neck & décolletage"] },
+    { icon:"🚿", title:"Body Washing",        desc:"Shower in lukewarm water. Focus on underarms, groin, feet, and skin folds.", tips:["Loofahs harbour bacteria","Change bath towels weekly","Exfoliate 1–2× per week"] },
+  ],
+  "Hair": [
+    { icon:"🧖", title:"Washing Frequency",  desc:"Most hair types should be washed every 2–3 days. Over-washing strips natural oils.", tips:["Use lukewarm, not hot water","Shampoo scalp, conditioner ends","Rinse thoroughly"] },
+    { icon:"🪮", title:"Scalp Care",          desc:"A healthy scalp means healthy hair. Massage while shampooing to boost circulation.", tips:["Weekly scalp massage","Address dandruff early","Clean brushes weekly"] },
+    { icon:"✂️", title:"Trimming",            desc:"Trim hair every 8–12 weeks to prevent split ends and maintain health.", tips:["Regular trims prevent breakage","Avoid rubber bands directly on hair","Limit heat styling"] },
+  ],
+  "Body": [
+    { icon:"🦶", title:"Foot Hygiene",        desc:"Feet carry bacteria from floors. Dry thoroughly between toes to prevent fungal infections.", tips:["Dry between toes after showering","Rotate footwear daily","Use foot powder if prone to sweat"] },
+    { icon:"🦵", title:"Underarm Care",       desc:"Wash daily and use deodorant/antiperspirant. Change to new products if irritation occurs.", tips:["Apply to dry, clean skin","Shaving reduces odour","Wear breathable fabrics"] },
+    { icon:"🩲", title:"Intimate Hygiene",    desc:"The genital area is self-cleaning internally. Use plain water or mild, fragrance-free soap externally only.", tips:["Avoid douching or scented products","Cotton underwear breathes best","Change underwear daily"] },
+  ],
+  "Nails": [
+    { icon:"✂️", title:"Trimming",            desc:"Cut nails straight across and gently round the tips. Avoid cutting too short.", tips:["Cut after bathing (softer)","Use clean, sharp clippers","Cut toenails straight to prevent ingrowth"] },
+    { icon:"🧹", title:"Cleaning",            desc:"Use a nail brush under nails — they harbour bacteria, especially after outdoor activities.", tips:["Clean under nails daily","Keep cuticles moisturised","Never bite nails"] },
+    { icon:"💅", title:"Nail Health",         desc:"Healthy nails are smooth, pinkish, and firmly attached. Discolouration may signal infection.", tips:["Let nails breathe — no polish always","White spots are usually trauma","See doctor for persistent changes"] },
+  ],
+};
+
+const facts = [
+  { value:"600+", label:"bacterial species live in a healthy mouth" },
+  { value:"25%", label:"of people don't wash hands after using the bathroom", accent: true },
+  { value:"10 min", label:"is how long most people take in the shower (recommended: 5–10)" },
+  { value:"99.9%", label:"of bacteria removed by proper 20-second handwash" },
+];
+
+const dentalTimeline = [
+  { emoji:"🌅", title:"After Breakfast",     desc:"Brush for 2 full minutes. Wait 30 min after acidic foods before brushing." },
+  { emoji:"🥗", title:"After Lunch",         desc:"Rinse with water or mouthwash if brushing isn't possible. Chew sugar-free gum." },
+  { emoji:"🌙", title:"Before Bed",          desc:"Most important session. Floss first, then brush, then mouthwash. Don't eat after." },
+  { emoji:"📅", title:"Every 6 Months",      desc:"Professional cleaning removes tartar that brushing can't. Early detection saves teeth." },
+];
+
+const brushTips = [
+  { icon:"📐", title:"45-degree angle",     desc:"Angle bristles toward gum line for maximum plaque removal." },
+  { icon:"⭕", title:"Small circles",       desc:"Use gentle circular motions, not harsh back-and-forth scrubbing." },
+  { icon:"⏱️", title:"2 full minutes",      desc:"Spend 30 seconds per quadrant. Use a timer — most people underestimate." },
+  { icon:"🪥", title:"Replace brush",       desc:"New toothbrush every 3 months, or sooner if bristles fray." },
+  { icon:"💧", title:"Soft bristles only",  desc:"Medium or hard bristles damage enamel and cause gum recession." },
+];
+
+const morningRoutine = [
+  { num:"01", title:"Gentle Cleanser",     desc:"Remove overnight oil & sweat.",          time:"30 sec" },
+  { num:"02", title:"Toner",               desc:"Balance skin pH.",                       time:"30 sec" },
+  { num:"03", title:"Serum (Vit C)",       desc:"Antioxidant protection for the day.",    time:"60 sec" },
+  { num:"04", title:"Moisturiser",         desc:"Hydrate and prep for SPF.",              time:"30 sec" },
+  { num:"05", title:"Sunscreen SPF 30+",   desc:"Non-negotiable. Last step always.",      time:"60 sec" },
+];
+
+const eveningRoutine = [
+  { num:"01", title:"Makeup Remover",      desc:"Double cleanse if wearing SPF or makeup.", time:"60 sec" },
+  { num:"02", title:"Cleanser",            desc:"Deep clean the day's build-up.",           time:"60 sec" },
+  { num:"03", title:"Toner",               desc:"Rebalance and prep skin for actives.",     time:"30 sec" },
+  { num:"04", title:"Treatment Serum",     desc:"Retinol or niacinamide — actives work overnight.", time:"60 sec" },
+  { num:"05", title:"Night Moisturiser",   desc:"Thicker formula — skin repairs while you sleep.", time:"30 sec" },
+];
+
+const timerPresets = [
+  { label:"Hand Wash", seconds:20 },
+  { label:"Brush Teeth", seconds:120 },
+  { label:"Face Wash", seconds:60 },
+  { label:"Shower", seconds:300 },
+  { label:"Deep Clean", seconds:600 },
+];
+
+/* ─── RENDER ─────────────────────────────── */
+function renderHabits() {
+  const stored = JSON.parse(localStorage.getItem("pura_habits") || "{}");
+  const list = document.getElementById("habitList");
+  list.innerHTML = habits.map((h, i) => `
+    <div class="habit-item ${stored[i] ? 'done' : ''}" onclick="toggleHabit(${i})" data-idx="${i}">
+      <span class="habit-emoji">${h.emoji}</span>
+      <div class="habit-check">${stored[i] ? '✓' : ''}</div>
+      <div class="habit-text">
+        <strong>${h.title}</strong>
+        <span>${h.desc} · ${h.time}</span>
+      </div>
+    </div>
+  `).join("");
+  updateProgress();
+}
+
+function toggleHabit(idx) {
+  const stored = JSON.parse(localStorage.getItem("pura_habits") || "{}");
+  stored[idx] = !stored[idx];
+  localStorage.setItem("pura_habits", JSON.stringify(stored));
+  renderHabits();
+}
+
+function resetHabits() {
+  localStorage.removeItem("pura_habits");
+  renderHabits();
+}
+
+function updateProgress() {
+  const stored = JSON.parse(localStorage.getItem("pura_habits") || "{}");
+  const done = Object.values(stored).filter(Boolean).length;
+  const total = habits.length;
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("doneLabel").textContent = `of ${total} done today`;
+  document.getElementById("progressFill").style.width = `${(done / total) * 100}%`;
+}
+
+document.getElementById("stepsGrid").innerHTML = steps.map((s, i) => `
+  <div class="step-card animate" data-step="${i+1}" style="animation-delay:${i*0.07}s">
+    <div class="step-icon">${s.icon}</div>
+    <h3>${s.title}</h3>
+    <p>${s.desc}</p>
+    <span class="step-time">${s.time}</span>
+  </div>
+`).join("");
+
+(function renderCare() {
+  const cats = Object.keys(careData);
+  const tabsEl = document.getElementById("careTabs");
+  const panelsEl = document.getElementById("carePanels");
+
+  tabsEl.innerHTML = cats.map((c, i) => `
+    <button class="tab-btn ${i===0?'active':''}" onclick="switchTab('${c}', this)">${c}</button>
+  `).join("");
+
+  panelsEl.innerHTML = cats.map((c, i) => `
+    <div class="care-panel ${i===0?'active':''}" id="panel-${c}">
+      ${careData[c].map(card => `
+        <div class="care-card">
+          <span class="care-card-icon">${card.icon}</span>
+          <h3>${card.title}</h3>
+          <p>${card.desc}</p>
+          <ul>${card.tips.map(t => `<li>${t}</li>`).join("")}</ul>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+})();
+
+function switchTab(cat, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".care-panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("panel-"+cat).classList.add("active");
+}
+
+document.getElementById("factsGrid").innerHTML = facts.map(f => `
+  <div class="fact-card ${f.accent?'accent':''}">
+    <strong>${f.value}</strong>
+    <span>${f.label}</span>
+  </div>
+`).join("");
+
+document.getElementById("dentalTimeline").innerHTML = dentalTimeline.map(d => `
+  <div class="dental-item">
+    <div class="dental-dot">${d.emoji}</div>
+    <div class="dental-content">
+      <h4>${d.title}</h4>
+      <p>${d.desc}</p>
+    </div>
+  </div>
+`).join("");
+
+document.getElementById("brushTips").innerHTML = brushTips.map(t => `
+  <div class="tip-pill">
+    <div class="tip-pill-icon">${t.icon}</div>
+    <div class="tip-pill-text">
+      <strong>${t.title}</strong>
+      <span>${t.desc}</span>
+    </div>
+  </div>
+`).join("");
+
+document.getElementById("morningRoutine").innerHTML = morningRoutine.map(s => `
+  <div class="routine-step">
+    <div class="routine-step-num">${s.num}</div>
+    <h4>${s.title}</h4>
+    <p>${s.desc}</p>
+    <span class="routine-step-time">${s.time}</span>
+  </div>
+`).join("");
+
+document.getElementById("eveningRoutine").innerHTML = eveningRoutine.map(s => `
+  <div class="routine-step">
+    <div class="routine-step-num">${s.num}</div>
+    <h4>${s.title}</h4>
+    <p>${s.desc}</p>
+    <span class="routine-step-time">${s.time}</span>
+  </div>
+`).join("");
+
+/* ─── TIMER ──────────────────────────────── */
+let timerInterval = null;
+let totalSeconds = 20;
+let currentSeconds = 20;
+let running = false;
+const circumference = 2 * Math.PI * 90; // r=90
+
+document.getElementById("timerPresets").innerHTML = timerPresets.map((p, i) => `
+  <button class="preset-btn ${i===0?'active':''}" onclick="setPreset(${p.seconds}, this)">${p.label} (${p.seconds >= 60 ? Math.floor(p.seconds/60)+'m' : p.seconds+'s'})</button>
+`).join("");
+
+function pad(n) { return String(n).padStart(2, "0"); }
+
+function updateTimerDisplay() {
+  const m = Math.floor(currentSeconds / 60);
+  const s = currentSeconds % 60;
+  document.getElementById("timerDisplay").textContent = `${pad(m)}:${pad(s)}`;
+  const progress = 1 - (currentSeconds / totalSeconds);
+  const offset = circumference * (1 - progress);
+  document.getElementById("timerCircle").style.strokeDashoffset = circumference - (circumference * progress);
+}
+
+function setPreset(seconds, btn) {
+  if (running) return;
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  totalSeconds = seconds;
+  currentSeconds = seconds;
+  updateTimerDisplay();
+  document.getElementById("timerLabel").textContent = "Ready";
+  document.getElementById("timerStatus").textContent = "Press Start when ready";
+  document.getElementById("timerCircle").style.strokeDashoffset = circumference;
+}
+
+function startTimer() {
+  if (running) return;
+  running = true;
+  document.getElementById("startBtn").disabled = true;
+  document.getElementById("pauseBtn").disabled = false;
+  document.getElementById("timerLabel").textContent = "Running";
+  document.getElementById("timerStatus").textContent = "Keep going — you're doing great!";
+
+  timerInterval = setInterval(() => {
+    currentSeconds--;
+    updateTimerDisplay();
+    if (currentSeconds <= 0) {
+      clearInterval(timerInterval);
+      running = false;
+      document.getElementById("startBtn").disabled = false;
+      document.getElementById("pauseBtn").disabled = true;
+      document.getElementById("timerLabel").textContent = "Complete ✓";
+      document.getElementById("timerStatus").textContent = "Well done! Hygiene task completed.";
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  if (!running) return;
+  clearInterval(timerInterval);
+  running = false;
+  document.getElementById("startBtn").disabled = false;
+  document.getElementById("pauseBtn").disabled = true;
+  document.getElementById("timerLabel").textContent = "Paused";
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  running = false;
+  currentSeconds = totalSeconds;
+  updateTimerDisplay();
+  document.getElementById("startBtn").disabled = false;
+  document.getElementById("pauseBtn").disabled = true;
+  document.getElementById("timerLabel").textContent = "Ready";
+  document.getElementById("timerStatus").textContent = "Select a timer and press Start";
+  document.getElementById("timerCircle").style.strokeDashoffset = circumference;
+}
+
+/* ─── SCROLL ANIMATIONS ──────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+}, { threshold: 0.1 });
+document.querySelectorAll(".animate").forEach(el => observer.observe(el));
+
+/* ─── INIT ───────────────────────────────── */
+renderHabits();
+document.getElementById("timerCircle").style.strokeDasharray = circumference;
+document.getElementById("timerCircle").style.strokeDashoffset = circumference;
+</script>
+</body>
+</html>
